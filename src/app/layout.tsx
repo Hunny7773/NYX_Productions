@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import "./final.css";
+import "./nyx.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { CinematicBackground } from "@/components/ui/cinematic-background";
