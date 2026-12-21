@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { CinematicBackground } from "@/components/ui/cinematic-background";
 import { site } from "@/config/site";
 import { Instrument_Serif, Manrope } from "next/font/google";
 
@@ -17,5 +18,18 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" data-scroll-behavior="smooth"><body id="top" className={`${manrope.variable} ${instrumentSerif.variable}`}><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", name: site.name, url: site.url }) }} /><a className="skip-link" href="#main">Skip to content</a><Header /><main id="main">{children}</main><Footer /></body></html>;
+  return (
+    <html lang="en" data-scroll-behavior="smooth">
+      <body id="top" className={`${manrope.variable} ${instrumentSerif.variable}`}>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", name: site.name, url: site.url }) }} />
+        <a className="skip-link" href="#main">Skip to content</a>
+        <Header />
+        <main id="main">
+          {children}
+          <CinematicBackground />
+        </main>
+        <Footer />
+      </body>
+    </html>
+  );
 }
