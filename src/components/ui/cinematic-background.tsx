@@ -219,7 +219,7 @@ export function CinematicBackground() {
       if (!document.hidden && !reduceMotion) frame = window.requestAnimationFrame(animate);
     };
 
-    if (reduceMotion) draw(0);
+    if (reduceMotion || compact) draw(0);
     else frame = window.requestAnimationFrame(animate);
     document.addEventListener("visibilitychange", onVisibilityChange);
 
