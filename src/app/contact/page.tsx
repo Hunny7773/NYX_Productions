@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Mail } from "lucide-react";
-import { ContactForm } from "@/components/site-ui";
+import { ContactForm } from "@/components/forms/contact-form";
 import { site } from "@/config/site";
 
 export const metadata: Metadata = { title: "Start a Project", description: "Tell NYX Productions about your next creative, website or digital growth project.", alternates: { canonical: "/contact/" } };

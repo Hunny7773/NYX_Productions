@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Aperture, Code2, LineChart } from "lucide-react";
 import { services } from "@/data/services";
-import { Reveal } from "@/components/site-ui";
+import { Reveal } from "@/components/ui/reveal";
 
 export const metadata: Metadata = { title: "Services", description: "Explore video editing and production, web development, digital marketing and SEO services from NYX Productions.", alternates: { canonical: "/services/" } };
 const icons = [Aperture, Code2, LineChart];

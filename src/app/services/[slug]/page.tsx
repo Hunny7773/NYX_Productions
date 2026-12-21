@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { services } from "@/data/services";
 import { projects } from "@/data/projects";
-import { Reveal, PortfolioGrid } from "@/components/site-ui";
+import { Reveal } from "@/components/ui/reveal";
+import { PortfolioGrid } from "@/components/portfolio/portfolio-grid";
 
 export function generateStaticParams() { return services.map((service) => ({ slug: service.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {

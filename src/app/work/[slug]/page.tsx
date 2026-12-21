@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { projects } from "@/data/projects";
-import { PortfolioGrid } from "@/components/site-ui";
+import { PortfolioGrid } from "@/components/portfolio/portfolio-grid";
 
 export function generateStaticParams() { return projects.map((project) => ({ slug: project.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> { const { slug } = await params; const project = projects.find((item) => item.slug === slug); return { title: project?.name ?? "Project", description: project?.description, alternates: { canonical: `/work/${slug}/` } }; }

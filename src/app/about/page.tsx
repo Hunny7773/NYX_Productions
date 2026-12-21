@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { Reveal } from "@/components/site-ui";
+import { Reveal } from "@/components/ui/reveal";
 
 export const metadata: Metadata = { title: "Studio", description: "Meet the thinking behind NYX Productions, an independent creative and digital studio.", alternates: { canonical: "/about/" } };
 const values = [["01", "Curiosity", "We ask better questions before we reach for familiar answers."], ["02", "Craft", "Details matter. The final 10% should feel as considered as the first idea."], ["03", "Clarity", "Good collaboration is open, practical and built on shared expectations."]];

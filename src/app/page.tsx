@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Aperture, Code2, LineChart } from "lucide-react";
-import { Reveal, PortfolioGrid, FAQAccordion } from "@/components/site-ui";
+import { Reveal } from "@/components/ui/reveal";
+import { PortfolioGrid } from "@/components/portfolio/portfolio-grid";
+import { FAQAccordion } from "@/components/ui/faq-accordion";
 import { services } from "@/data/services";
 import type { Metadata } from "next";
 
