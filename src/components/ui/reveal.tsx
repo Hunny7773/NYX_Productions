@@ -21,7 +21,11 @@ export function Reveal({ children, className = "", delay = 0 }: { children: Reac
     }, { threshold: .12 });
     node.classList.add("reveal-ready");
     observer.observe(node);
-    return () => observer.disconnect();
+    const fallback = window.setTimeout(() => node.classList.add("reveal-visible"), 900);
+    return () => {
+      window.clearTimeout(fallback);
+      observer.disconnect();
+    };
   }, [reduced]);
   return <div ref={element} className={`${className} reveal`} style={{ "--reveal-delay": `${reduced ? 0 : delay}s` } as React.CSSProperties}>{children}</div>;
 }
