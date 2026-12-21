@@ -78,7 +78,7 @@ export function CinematicBackground() {
 
     const drawFilmFrames = (time: number) => {
       context.save();
-      context.strokeStyle = "rgba(240,75,32,.09)";
+      context.strokeStyle = "rgba(240,75,32,.145)";
       context.lineWidth = 1;
       const span = 160;
       for (let i = 0; i < 3; i += 1) {
@@ -95,9 +95,9 @@ export function CinematicBackground() {
 
     const drawWebGrid = (time: number) => {
       context.save();
-      context.strokeStyle = "rgba(255,105,62,.055)";
+      context.strokeStyle = "rgba(255,105,62,.09)";
       context.lineWidth = 1;
-      const gap = compact ? 54 : 72;
+      const gap = compact ? 48 : 64;
       const drift = reduceMotion ? 0 : (time * 0.006) % gap;
       for (let x = -gap + drift; x < width + gap; x += gap) {
         context.beginPath(); context.moveTo(x, 0); context.lineTo(x, height); context.stroke();
@@ -126,14 +126,14 @@ export function CinematicBackground() {
     const draw = (time: number) => {
       context.clearRect(0, 0, width, height);
 
-      pointer.x += (pointer.tx - pointer.x) * 0.055;
-      pointer.y += (pointer.ty - pointer.y) * 0.055;
+      pointer.x += (pointer.tx - pointer.x) * 0.065;
+      pointer.y += (pointer.ty - pointer.y) * 0.065;
 
       const glowX = compact ? width * 0.72 : pointer.x;
       const glowY = compact ? height * 0.32 : pointer.y;
-      const glow = context.createRadialGradient(glowX, glowY, 0, glowX, glowY, compact ? 260 : 410);
-      glow.addColorStop(0, "rgba(240,75,32,.105)");
-      glow.addColorStop(0.38, "rgba(240,75,32,.035)");
+      const glow = context.createRadialGradient(glowX, glowY, 0, glowX, glowY, compact ? 300 : 480);
+      glow.addColorStop(0, "rgba(240,75,32,.16)");
+      glow.addColorStop(0.38, "rgba(240,75,32,.06)");
       glow.addColorStop(1, "rgba(240,75,32,0)");
       context.fillStyle = glow;
       context.fillRect(0, 0, width, height);
