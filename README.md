@@ -25,10 +25,10 @@ Open http://localhost:3000. Validate with `npm run lint`, `npm run typecheck`, a
 - Services and included capabilities: `src/data/services.ts`.
 - Portfolio concepts: `src/data/projects.ts`. Projects are fictional and visibly labeled **Concept / Spec Work**. Replace each placeholder concept with real approved work only when available.
 - FAQ copy: `src/data/faq.ts`.
-- Header and non-blocking route loader: `src/components/layout/header.tsx`.
+- Header and non-blocking route transition: `src/components/layout/header.tsx` and `src/components/ui/nyx-loader.tsx`.
 - Server-rendered footer: `src/components/layout/footer.tsx`.
 - Portfolio, FAQ, reveal, and contact interactions are isolated in `src/components/portfolio/`, `src/components/ui/`, and `src/components/forms/` to keep client code route-scoped.
-- Global design tokens, responsive layout and reduced-motion behavior: `src/app/globals.css`.
+- Global design tokens, responsive layout and reduced-motion behavior: `src/app/nyx.css`.
 - Images are locally bundled original SVG concept artwork under `public/images/`. Replace with properly licensed, optimized WebP/AVIF photographs when launch assets are ready; update the `image` field for each project in the central data file.
 
 ### Contact configuration
@@ -58,7 +58,7 @@ Create a repository, then add the project files and push to the `main` branch. `
 
 Page titles and descriptions are configured per route, with Open Graph defaults, canonical metadata base, sitemap, robots, semantic landmarks, focusable controls, skip link and reduced-motion accommodations. Update `site.url` before deployment. Organization structured data only uses the configured studio name and URL; no contact details or claims are invented.
 
-Page navigation uses a thin, non-blocking progress line; a short branded overlay plays on initial load while server-rendered content remains present in the document. Portfolio cards use local image assets with native lazy loading. Interactive features are split by route/use, and server-rendered page content remains available when JavaScript is unavailable.
+Page navigation uses a thin, non-blocking progress line. Portfolio cards use local image assets with native lazy loading. Interactive features are split by route/use, and server-rendered page content remains available when JavaScript is unavailable.
 
 ## Static hosting limits and future work
 
