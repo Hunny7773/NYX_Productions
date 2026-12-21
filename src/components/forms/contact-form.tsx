@@ -23,13 +23,15 @@ export function ContactForm() {
     if (site.whatsappNumber.trim()) {
       window.open(`https://wa.me/${site.whatsappNumber.replace(/\D/g, "")}?text=${message}`, "_blank", "noopener,noreferrer");
       setStatus("Your enquiry is ready in WhatsApp. Review and send it there.");
-    } else {
+    } else if (site.email.trim()) {
       window.location.href = `mailto:${site.email}?subject=${subject}&body=${message}`;
-      setStatus(`Your email app should open with the enquiry. Replace ${site.email} in src/config/site.ts with your live address.`);
+      setStatus("Your email app should open with the enquiry. Review the details and send it there.");
+    } else {
+      setStatus("Enquiry delivery is not configured yet. Add a live business email or WhatsApp number before launch.");
     }
   }
   return <form className="contact-form" onSubmit={submit}>
     <div className="form-grid"><label>Full name <span>*</span><input name="full_name" placeholder="Your name" required autoComplete="name" /></label><label>Business / brand name<input name="business_name" placeholder="Your company or brand" autoComplete="organization" /></label><label>Email address <span>*</span><input name="email" type="email" placeholder="you@example.com" required autoComplete="email" /></label><label>WhatsApp number<input name="whatsapp_number" type="tel" placeholder="+91 00000 00000" autoComplete="tel" /></label><label>Service required <span>*</span><select name="service" required value={serviceChoice} onChange={(event) => setServiceChoice(event.target.value)}><option value="" disabled>Select a service</option>{["Short-form Video Editing", "Long-form Video Editing", "Complete Video Production", "Website Development", "WordPress Development", "E-commerce Development", "SEO Services", "Digital Marketing", "Social Media Management", "Multiple Services", "Other"].map((service) => <option key={service}>{service}</option>)}</select></label><label>Project budget <span className="optional">(indicative)</span><select name="budget" defaultValue=""><option value="">Select a range</option>{["Under ₹10,000", "₹10,000–₹25,000", "₹25,000–₹50,000", "₹50,000–₹1,00,000", "Above ₹1,00,000", "Discuss My Budget"].map((budget) => <option key={budget}>{budget}</option>)}</select></label><label>Expected timeline<select name="timeline" defaultValue=""><option value="">Choose a timeline</option>{["Immediately", "Within 1–2 weeks", "Within a month", "Flexible"].map((timeline) => <option key={timeline}>{timeline}</option>)}</select></label><label className="full-field">Tell us about your project <span>*</span><textarea name="project_description" placeholder="A few details about what you have in mind..." rows={5} required /></label></div>
-    <div className="form-submit"><p>Your details open a pre-filled email or WhatsApp message. Nothing is stored on a server.</p><button className="button button-primary" type="submit">Prepare enquiry <ArrowUpRight size={16} /></button></div>{status && <p className="form-status" role="status"><Check size={16} />{status}</p>}
+    <div className="form-submit"><p>{site.email || site.whatsappNumber ? "Your details open a pre-filled message for review. Nothing is stored on a server." : "Your details are not sent or stored until a contact destination is configured."}</p><button className="button button-primary" type="submit">Prepare enquiry <ArrowUpRight size={16} /></button></div>{status && <p className="form-status" role="status"><Check size={16} />{status}</p>}
   </form>;
 }

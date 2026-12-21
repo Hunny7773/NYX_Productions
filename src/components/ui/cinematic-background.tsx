@@ -20,9 +20,6 @@ export function CinematicBackground() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
-    window.scrollTo(0, 0);
-
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -36,6 +33,7 @@ export function CinematicBackground() {
     let width = 0;
     let height = 0;
     let frame = 0;
+    let lastFrame = 0;
     let particles: Particle[] = [];
     const ripples: Ripple[] = [];
     const pointer = { x: window.innerWidth * 0.68, y: window.innerHeight * 0.42, tx: window.innerWidth * 0.68, ty: window.innerHeight * 0.42, active: false };
@@ -206,14 +204,28 @@ export function CinematicBackground() {
         if (ripple.alpha < 0.018) ripples.splice(i, 1);
       }
 
-      if (!reduceMotion) frame = window.requestAnimationFrame(draw);
+    };
+
+    const animate = (time: number) => {
+      if (document.hidden) return;
+      if (time - lastFrame >= 1000 / 45) {
+        draw(time);
+        lastFrame = time;
+      }
+      frame = window.requestAnimationFrame(animate);
+    };
+    const onVisibilityChange = () => {
+      window.cancelAnimationFrame(frame);
+      if (!document.hidden && !reduceMotion) frame = window.requestAnimationFrame(animate);
     };
 
     if (reduceMotion) draw(0);
-    else frame = window.requestAnimationFrame(draw);
+    else frame = window.requestAnimationFrame(animate);
+    document.addEventListener("visibilitychange", onVisibilityChange);
 
     return () => {
       window.cancelAnimationFrame(frame);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onPointerMove);
       document.documentElement.removeEventListener("pointerleave", onPointerLeave);

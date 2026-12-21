@@ -4,11 +4,11 @@ export const site = {
   descriptor: "Creative & Digital Studio",
   tagline: "We Create. We Build. We Grow.",
   url: "https://nyx-productions.pages.dev",
-  email: "hello@yourdomain.com", // Replace with your live business email.
+  email: "", // Add a live business email before launch.
   whatsappNumber: "", // International digits only; leave blank to use email handoff.
   socials: {
-    instagram: "https://instagram.com/",
-    linkedin: "https://linkedin.com/",
-    youtube: "https://youtube.com/",
+    instagram: "",
+    linkedin: "",
+    youtube: "",
   },
 };

@@ -33,9 +33,9 @@ Open http://localhost:3000. Validate with `npm run lint`, `npm run typecheck`, a
 
 ### Contact configuration
 
-Replace `hello@yourdomain.com` in `src/config/site.ts` with a working email. To enable WhatsApp handoff, set `whatsappNumber` to the international dialing digits (no `+` or spaces). The client-side form validates required fields and opens a prefilled `mailto:` or WhatsApp message. It does **not** save to a database. Do not put secrets in this public client configuration.
+Add a working email address in `src/config/site.ts`, or set `whatsappNumber` to the international dialing digits (no `+` or spaces), before launch. The client-side form validates required fields and prepares a prefilled `mailto:` or WhatsApp message when a destination is configured. It does **not** save to a database or send submissions automatically. Do not put secrets in this public client configuration.
 
-Social URLs are intentionally generic placeholders; point them to official NYX profiles before launch. The project budget ranges are illustrative enquiry form choices, not advertised prices.
+Social profile URLs are blank until official NYX profiles are available. The project budget ranges are illustrative enquiry form choices, not advertised prices.
 
 ## Static export and Cloudflare Pages
 
@@ -58,7 +58,7 @@ Create a repository, then add the project files and push to the `main` branch. `
 
 Page titles and descriptions are configured per route, with Open Graph defaults, canonical metadata base, sitemap, robots, semantic landmarks, focusable controls, skip link and reduced-motion accommodations. Update `site.url` before deployment. Organization structured data only uses the configured studio name and URL; no contact details or claims are invented.
 
-Page navigation uses a thin, non-blocking progress line; initial HTML content is never hidden behind a preloader. Portfolio cards use local image assets with native lazy loading. Interactive features are split by route/use, and server-rendered page content remains visible when JavaScript is unavailable.
+Page navigation uses a thin, non-blocking progress line; a short branded overlay plays on initial load while server-rendered content remains present in the document. Portfolio cards use local image assets with native lazy loading. Interactive features are split by route/use, and server-rendered page content remains available when JavaScript is unavailable.
 
 ## Static hosting limits and future work
 
