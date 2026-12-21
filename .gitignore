@@ -6,6 +6,7 @@ out/
 .DS_Store
 *.pem
 npm-debug.log*
+debug.log*
 yarn-debug.log*
 .pnp*
 .env*
