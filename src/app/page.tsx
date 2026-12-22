@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Aperture, Code2, LineChart } from "lucide-react";
 import type { Metadata } from "next";
 import { Reveal } from "@/components/ui/reveal";
@@ -6,6 +7,7 @@ import { MagneticLink } from "@/components/ui/magnetic-link";
 import { PortfolioGrid } from "@/components/portfolio/portfolio-grid";
 import { FAQAccordion } from "@/components/ui/faq-accordion";
 import { services } from "@/data/services";
+import { getPublicPortfolio } from "@/lib/portfolio-store";
 
 export const metadata: Metadata = {
   title: "Video Editing, Web Design & SEO for Growing Brands",
@@ -26,33 +28,39 @@ const process = [
   ["04", "REFINE", "We apply feedback, prepare final files or launch-ready pages, and discuss sensible next steps."],
 ];
 const engagements = [
-  { name: "VIDEO THAT HOLDS ATTENTION", audience: "For brands, creators and teams with a story to tell.", list: ["Short-form social edits", "YouTube and podcast editing", "Product and brand videos", "Captions, motion and cutdowns"] },
-  { name: "A WEBSITE THAT WORKS HARDER", audience: "For businesses building or improving their online home.", list: ["Website strategy and structure", "Responsive design and development", "WordPress and landing pages", "Technical foundations and handover"] },
-  { name: "MORE VALUE FROM YOUR WEBSITE", audience: "For teams ready to improve how people find and use their site.", list: ["Technical and on-page SEO", "Search-focused content planning", "Analytics and landing-page review", "Connected digital campaigns"] },
+  { name: "VIDEO WITH A CLEAR POINT OF VIEW", audience: "For brands and creators with a story worth telling well.", list: ["Short-form social films", "YouTube and podcast edits", "Product and brand films", "Captions, motion and cutdowns"] },
+  { name: "WEBSITES WITH ROOM TO GROW", audience: "For businesses ready for a more considered online presence.", list: ["Strategy and page structure", "Responsive design and development", "WordPress and landing pages", "Technical foundations and handover"] },
+  { name: "DISCOVERY WITH INTENTION", audience: "For teams who want the right people to find the right pages.", list: ["Technical and on-page SEO", "Search-led content planning", "Analytics and landing-page review", "Connected digital campaigns"] },
 ];
 const serviceIcons = [Aperture, Code2, LineChart];
 const marqueeItems = ["VIDEO EDITING", "WEB DESIGN & DEVELOPMENT", "WEBSITE SEO", "CONTENT STRATEGY", "DIGITAL CAMPAIGNS", "BRAND STORYTELLING"];
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const portfolioProjects = await getPublicPortfolio();
   return <>
     <section className="hero">
       <div className="hero-content hero-composition">
         <div className="hero-message">
           <div className="hero-kicker">Independent creative & digital studio</div>
-          <h1><span className="hero-line-orange">Ideas with</span><span className="hero-line-serif">a life beyond the scroll.</span></h1>
-          <p className="hero-copy">We edit video, build considered websites and help the right people find them. One connected studio for the story, the site and what comes next.</p>
+          <h1><span className="hero-line-orange">A sharper story.</span><span className="hero-line-serif">A stronger presence.</span></h1>
+          <p className="hero-copy">NYX is an independent studio for video, websites and digital marketing. We bring each part together with clear thinking, considered craft and close attention to detail.</p>
           <div className="hero-actions">
-            <MagneticLink className="button button-primary" href="/contact/">Start a conversation <ArrowUpRight size={15} /></MagneticLink>
-            <MagneticLink className="button button-outline" href="/work/">Explore the work <ArrowDownRight size={15} /></MagneticLink>
+            <MagneticLink className="button button-primary" href="/contact/">Discuss a project <ArrowUpRight size={15} /></MagneticLink>
+            <MagneticLink className="button button-outline" href="/work/">Explore selected work <ArrowDownRight size={15} /></MagneticLink>
           </div>
         </div>
-        <div className="hero-art" aria-hidden="true">
-          <div className="hero-art-grid" />
-          <div className="hero-art-orbit hero-art-orbit-a" /><div className="hero-art-orbit hero-art-orbit-b" />
-          <div className="hero-art-core"><span>NYX</span><i>CREATIVE / DIGITAL</i></div>
-          <div className="hero-art-tag hero-art-tag-top"><span>01</span> STORY / VIDEO</div>
-          <div className="hero-art-tag hero-art-tag-side"><span>02</span> EXPERIENCE / WEB</div>
-          <div className="hero-art-tag hero-art-tag-bottom"><span>03</span> DISCOVERY / SEARCH</div>
+        <div className="hero-art">
+          <div className="hero-film-frame">
+            <Image className="hero-film-image" src="/images/after-hours.svg" alt="After Hours, an NYX fictional campaign film concept" fill priority sizes="(max-width: 760px) 90vw, 46vw" />
+            <div className="hero-film-shade" />
+            <span className="hero-film-label">01 / VIDEO EDITING</span>
+            <Link className="hero-film-link" href="/work/after-hours/">View the film concept <ArrowUpRight size={15} /></Link>
+            <div className="hero-film-caption"><span>AFTER HOURS</span><small>Campaign edit / concept study</small></div>
+          </div>
+          <div className="hero-float hero-float-web"><span>02 / WEBSITE DESIGN</span><div className="hero-web-preview" aria-hidden="true"><div className="hero-browser-bar"><i /><i /><i /><b /></div><div className="hero-browser-body"><div className="hero-browser-side"><i /><i /><i /><i /></div><div className="hero-browser-page"><i /><i /><b /><span /><span /></div></div></div><strong>Designed for the people using it.</strong></div>
+          <div className="hero-float hero-float-search"><span>03 / DIGITAL MARKETING</span><strong>Clear content. Thoughtful discovery.</strong></div>
           <div className="hero-art-cross hero-art-cross-one">✳</div><div className="hero-art-cross hero-art-cross-two">✳</div>
         </div>
       </div>
@@ -68,7 +76,7 @@ export default function Home() {
 
     <section className="section services-section"><div className="section-inner"><Reveal className="section-heading"><div><span className="eyebrow">WHAT WE CAN HELP WITH</span><h2>Clear craft. Connected thinking.</h2></div><p>Choose a focused service or bring us a project where video, web and marketing need to work together.</p></Reveal><div className="service-grid">{services.map((service, i) => { const Icon = serviceIcons[i]; return <Reveal key={service.slug} delay={i * .08}><article className="service-card"><div><div className="service-top"><span className="service-number">{service.number} / {service.short}</span><span className="service-symbol"><Icon size={21} /></span></div><h3>{service.name}</h3><p>{service.description}</p><div className="service-tags">{service.items.slice(0, 4).map((item) => <span key={item}>{item}</span>)}</div></div><Link className="service-bottom" href={`/services/${service.slug}/`}>SEE WHAT&apos;S INCLUDED <ArrowUpRight size={15} /></Link></article></Reveal>; })}</div></div></section>
 
-    <section className="section"><div className="section-inner"><Reveal className="section-heading"><div><span className="eyebrow">CONCEPT WORK / CLEARLY LABELLED</span><h2>Ideas made tangible.</h2></div><div><p>Explore fictional projects that show how we think about a video story, a website experience and a digital presence.</p><Link className="text-link" href="/work/" style={{ marginTop: 22 }}>View all concepts <ArrowRight size={15} /></Link></div></Reveal><PortfolioGrid compact /></div></section>
+    <section className="section"><div className="section-inner"><Reveal className="section-heading"><div><span className="eyebrow">A CLOSER LOOK AT THE WORK</span><h2>Ideas, brought to life.</h2></div><div><p>Explore studio concepts and selected projects across video, web and digital growth.</p><Link className="text-link" href="/work/" style={{ marginTop: 22 }}>Explore the portfolio <ArrowRight size={15} /></Link></div></Reveal><PortfolioGrid compact items={portfolioProjects} /></div></section>
 
     <section className="section"><div className="section-inner why-layout"><Reveal className="why-title"><span className="eyebrow">THE WAY WE APPROACH THE WORK</span><h2>Make it clear.<br /><em>Make it useful.</em><br />Make it last.</h2></Reveal><div className="principles">{principles.map(([number, title, copy], i) => <Reveal key={number} delay={i * .07}><article className="principle"><span className="principle-number">{number}</span><div><h3>{title}</h3><p>{copy}</p></div></article></Reveal>)}</div></div></section>
 
@@ -78,6 +86,6 @@ export default function Home() {
 
     <section className="section faq-section"><div className="section-inner faq-layout"><Reveal><span className="eyebrow">A FEW USEFUL ANSWERS</span><h2 className="display-title" style={{ marginTop: 17 }}>Before we<br /><span className="serif">get started.</span></h2><p className="intro-copy">Have a different question? Tell us what you&apos;re working on and we&apos;ll help you find the right next step.</p><Link className="text-link" href="/contact/">Ask the studio <ArrowRight size={14} /></Link></Reveal><FAQAccordion /></div></section>
 
-    <section className="final-cta"><span className="eyebrow">YOUR NEXT GOOD IDEA STARTS HERE</span><h2>What are you ready<em>to make happen?</em></h2><p>Share the idea, the challenge or the brief. We&apos;ll come back with a practical next step.</p><div className="final-actions"><Link className="button button-primary" href="/contact/">Start a conversation <ArrowUpRight size={15} /></Link><Link className="button button-outline" href="/work/">See concept work <ArrowUpRight size={15} /></Link></div></section>
+    <section className="final-cta"><span className="eyebrow">HAVE SOMETHING IN MIND?</span><h2>Tell us a little<em>about the idea.</em></h2><p>We&apos;ll take a look and help you work out a sensible next step.</p><div className="final-actions"><Link className="button button-primary" href="/contact/">Tell us about it <ArrowUpRight size={15} /></Link><Link className="button button-outline" href="/work/">See concept work <ArrowUpRight size={15} /></Link></div></section>
   </>;
 }

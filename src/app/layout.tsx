@@ -7,9 +7,9 @@ import { Footer } from "@/components/layout/footer";
 import { CinematicBackground } from "@/components/ui/cinematic-background";
 import { NyxLoader } from "@/components/ui/nyx-loader";
 import { site } from "@/config/site";
-import { DM_Sans, Instrument_Serif } from "next/font/google";
+import { Manrope, Instrument_Serif } from "next/font/google";
 
-const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans", display: "swap" });
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
 const instrumentSerif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-instrument", display: "swap" });
 
 export const metadata: Metadata = {
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
-      <body id="top" className={`${dmSans.variable} ${instrumentSerif.variable}`}>
+      <body id="top" className={`${manrope.variable} ${instrumentSerif.variable}`}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", name: site.name, url: site.url, logo: new URL("/icon.svg", site.url).toString(), ...(Object.values(site.socials).some(Boolean) ? { sameAs: Object.values(site.socials).filter(Boolean) } : {}), ...(site.email ? { email: site.email } : {}) }) }} />
         <NyxLoader />
         <a className="skip-link" href="#main">Skip to content</a>

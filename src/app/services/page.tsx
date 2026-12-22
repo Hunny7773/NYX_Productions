@@ -12,14 +12,14 @@ export const metadata: Metadata = {
 
 const icons = [Aperture, Code2, LineChart];
 const serviceNotes = [
-  "Bring order, pace and personality to your source footage. We edit short-form and long-form video for social channels, brands, products and podcasts.",
-  "Plan and build a responsive website around your audience and offer, with clear content structure, considered design and practical technical foundations.",
-  "Make your website easier to discover and use. We connect technical and on-page SEO with useful content and focused digital marketing activity.",
+  "From a single edit to a full campaign, we shape the story, rhythm and finish around where the film will live.",
+  "A clear digital home for your brand, built around what people need to know and the experience you want them to remember.",
+  "A considered approach to search and content, connecting the questions people ask with the pages that can answer them.",
 ];
 
 export default function ServicesPage() {
   return <>
-    <section className="page-hero"><div className="section-inner"><div className="breadcrumb"><Link href="/">Home</Link><span>/</span><span>Services</span></div><span className="eyebrow" style={{ display: "block", marginTop: 38 }}>VIDEO / WEB / SEARCH</span><h1>Creative work<br /><em>with somewhere to go.</em></h1><p>From a video that tells your story to a website that helps people find and choose you, we make digital work with a clear purpose.</p></div></section>
+    <section className="page-hero"><div className="section-inner"><div className="breadcrumb"><Link href="/">Home</Link><span>/</span><span>Services</span></div><span className="eyebrow" style={{ display: "block", marginTop: 38 }}>VIDEO / WEB / SEARCH</span><h1>Considered work.<br /><em>Made to make a difference.</em></h1><p>Three complementary disciplines, brought together around the needs of your brand and the people you want to reach.</p></div></section>
 
     <section className="section"><div className="section-inner"><Reveal className="section-heading"><div><span className="eyebrow">THREE CONNECTED CAPABILITIES</span><h2>Choose your next move.</h2></div><p>Start with the service you need. If your project spans more than one, we can plan the pieces together.</p></Reveal><div className="service-grid">{services.map((service, index) => { const Icon = icons[index]; return <Reveal key={service.slug} delay={index * .08}><article className="service-card"><div><div className="service-top"><span className="service-number">{service.number} / {service.short}</span><span className="service-symbol"><Icon size={21} /></span></div><h3>{service.name}</h3><p>{serviceNotes[index]}</p><div className="service-tags">{service.items.slice(0, 5).map((item) => <span key={item}>{item}</span>)}</div></div><Link className="service-bottom" href={`/services/${service.slug}/`}>EXPLORE THIS SERVICE <ArrowUpRight size={15} /></Link></article></Reveal>; })}</div></div></section>
 

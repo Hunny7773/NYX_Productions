@@ -4,7 +4,7 @@ export const services = [
     number: "01",
     name: "Video Editing & Production",
     short: "VIDEO / MOTION",
-    description: "Turn raw footage and strong ideas into clear, polished videos built for your audience, story and platform.",
+    description: "Shape raw footage into considered films and social edits, with a clear message, confident pacing and care in every frame.",
     items: [
       "Reels, Shorts & TikTok",
       "YouTube & long-form edits",
@@ -23,7 +23,7 @@ export const services = [
     number: "02",
     name: "Web Design & Development",
     short: "DESIGN / BUILD",
-    description: "Give your business a fast, thoughtful website that makes your offer easy to understand and the next step easy to take.",
+    description: "Design and build a responsive website that makes your offer clear, your brand memorable and the next step effortless.",
     items: [
       "Business websites",
       "Website strategy & structure",
@@ -42,7 +42,7 @@ export const services = [
     number: "03",
     name: "Website SEO & Digital Marketing",
     short: "SEARCH / GROWTH",
-    description: "Help the right people find your website, understand what you offer and move from discovery to enquiry with a practical digital plan.",
+    description: "Make your website easier to discover and use through thoughtful SEO, useful content and a digital plan grounded in your goals.",
     items: [
       "Technical SEO reviews",
       "On-page SEO",

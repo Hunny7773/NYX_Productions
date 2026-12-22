@@ -24,13 +24,16 @@ Open `/admin/` and sign in with `ADMIN_USERNAME` and `ADMIN_PASSWORD`. Use a pas
 
 For production, add `ADMIN_USERNAME` and `ADMIN_PASSWORD` as encrypted/sensitive environment variables in the hosting provider, target the production environment, and redeploy. Do not paste the password into public source files or commit it. The session cookie is HTTP-only, same-site, secure in production and expires after six hours. Login checks the request origin, limits attempts in each server process and fails closed when either credential is missing.
 
-The no-cost content editor stores drafts in the current browser and offers JSON backup and restore. It does not publish to the public site or sync between devices. Its login protects the editor route, while the browser-local drafts are not encrypted at rest. A shared live CMS requires a server-side storage service.
+The content editor stores drafts in the current browser and offers JSON backup and restore. Portfolio projects can publish to a shared public Vercel Blob store; other content types remain browser-local. The editor login protects the admin route, while browser-local drafts are not encrypted at rest.
+
+To enable shared portfolio and video publishing, create a **public** Blob store in the Vercel project’s Storage settings and add its read/write token as `BLOB_READ_WRITE_TOKEN` in `.env.local` for local development and in the hosting provider’s production environment. Restart the local server or redeploy after adding the variable. In Admin → Portfolio, add an HTTPS project URL, choose a category, optionally add an HTTPS cover image URL, mark it for the public portfolio, and choose “Publish / update.” Public cards link to the submitted project in a new tab. In Admin → Videos, add a title and video link, choose short or long format and a tag, optionally add a thumbnail URL, mark it for the public video page and publish. Google Drive videos need “Anyone with the link” viewer access. Removing a published entry removes it from the shared list.
 
 ## Site content and settings
 
 - Studio URL, email, WhatsApp and social links: `src/config/site.ts`.
 - Service pages: `src/data/services.ts`.
 - Portfolio concepts: `src/data/projects.ts`. Existing examples are fictional and marked as concept work.
+- Published video edits: Admin → Videos, shown at `/videos/`.
 - FAQ copy: `src/data/faq.ts`.
 - Shared navigation and progress indicator: `src/components/layout/header.tsx` and `src/components/ui/nyx-loader.tsx`.
 - Pointer-responsive background: `src/components/ui/cinematic-background.tsx`.
@@ -38,7 +41,7 @@ The no-cost content editor stores drafts in the current browser and offers JSON 
 
 ## Deployment
 
-This project needs a Next.js server runtime for secure admin sessions. Deploy it to the existing Vercel project or another Node.js host. Static-only hosting cannot enforce the admin login. The local content editor remains device-only unless a shared backend is added.
+This project needs a Next.js server runtime for secure admin sessions. Deploy it to the existing Vercel project or another Node.js host. Static-only hosting cannot enforce the admin login. Shared portfolio publishing uses Vercel Blob; other content remains device-local.
 
 ## Contact form
 

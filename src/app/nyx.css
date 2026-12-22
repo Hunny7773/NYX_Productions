@@ -287,7 +287,7 @@ main{isolation:isolate;overflow:clip}
   --line:rgba(255,255,255,.13);
   --orange:#f15a35;
   --nyx-orange:#f15a35;
-  --sans:var(--font-dm-sans),Arial,sans-serif;
+  --sans:var(--font-manrope),Arial,sans-serif;
 }
 html{scroll-padding-top:110px}
 body{background:#08090b;color:#f7f5f0;font-family:var(--sans);font-size:16px}

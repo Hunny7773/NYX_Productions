@@ -3,5 +3,5 @@ const config = {
     "@tailwindcss/postcss": {},
   },
 };
-
+4
 export default config;

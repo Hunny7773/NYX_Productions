@@ -1,4 +1,4 @@
-export type ProjectCategory = "Video Editing" | "Web Development" | "Marketing & SEO";
+export type ProjectCategory = "Video Editing" | "Web Development" | "Marketing & SEO" | "Other";
 
 export type Project = {
   slug: string;
@@ -11,6 +11,9 @@ export type Project = {
   image: string;
   accent: string;
   direction: string;
+  externalUrl?: string;
+  imageUrl?: string;
+  isConcept?: boolean;
 };
 
 export const projects: Project[] = [
