@@ -1155,3 +1155,74 @@ body {
   .video-filter { font-size: 11px; }
   .video-play-button { width: 50px; height: 50px; }
 }
+
+/* Improve page and form readability with warm, medium-light charcoal surfaces. */
+:root {
+  --nyx-surface: #22211e;
+  --nyx-surface-raised: #292824;
+  --nyx-field: #35332e;
+  --nyx-field-border: #575349;
+  --nyx-text-secondary: #c5beb2;
+}
+body {
+  background: #1b1a18 !important;
+  color: #eee9df !important;
+}
+.hero {
+  background: radial-gradient(ellipse at 82% 32%, rgba(167, 105, 59, .2), transparent 37%),
+    radial-gradient(ellipse at 6% 88%, rgba(113, 78, 52, .13), transparent 35%), linear-gradient(125deg, #1d1b18, #24211d 62%, #1a1917) !important;
+}
+.page-hero { background: radial-gradient(ellipse at 84% 28%, rgba(155,102,63,.15), transparent 36%), #211f1b !important; }
+.marquee { background: #24221e !important; border-color: rgba(231,216,194,.16) !important; }
+.hero ~ .section:nth-of-type(2) { background: radial-gradient(ellipse at 82% 46%, rgba(137,92,57,.12), transparent 34%), #211f1c !important; }
+.hero ~ .section.services-section:nth-of-type(3) { background: linear-gradient(135deg, #292621, #24221e 56%, #292520) !important; }
+.hero ~ .section:nth-of-type(4) { background: radial-gradient(ellipse at 12% 70%, rgba(119,83,55,.11), transparent 36%), #1e1d1a !important; }
+.hero ~ .section:nth-of-type(5) { background: linear-gradient(115deg, #25231f, #292621 58%, #211f1c) !important; }
+.hero ~ .section.process-section:nth-of-type(6) { background: #201f1b !important; }
+.hero ~ .section:nth-of-type(7) { background: radial-gradient(ellipse at 88% 48%, rgba(137,92,57,.12), transparent 34%), #25231f !important; }
+.hero ~ .section.faq-section:nth-of-type(8) { background: linear-gradient(130deg, #211f1c, #292621 62%, #201e1b) !important; }
+.service-card, .engagement, .about-value, .admin-list, .admin-editor {
+  border-color: rgba(239, 224, 205, .18) !important;
+  background: linear-gradient(145deg, #2b2925, #24231f 72%) !important;
+}
+.contact-form-wrap, .contact-form {
+  border-color: rgba(239, 224, 205, .2) !important;
+  background: linear-gradient(145deg, #2b2925, #25231f 72%) !important;
+}
+.contact-form-compact input, .contact-form-compact select, .contact-form-compact textarea,
+.contact-form input, .contact-form select, .contact-form textarea,
+.admin-field input, .admin-field select, .admin-field textarea {
+  border: 1px solid var(--nyx-field-border) !important;
+  background: var(--nyx-field) !important;
+  color: #f5f0e7 !important;
+  caret-color: #e7bd7d;
+}
+.contact-form-compact input::placeholder, .contact-form-compact textarea::placeholder,
+.contact-form input::placeholder, .contact-form textarea::placeholder,
+.admin-field input::placeholder, .admin-field textarea::placeholder {
+  color: #c0b9ad !important;
+  opacity: 1;
+}
+.contact-form-compact label, .contact-form-compact .contact-label-copy,
+.contact-form label, .admin-field label { color: #eee7dc !important; }
+.contact-form-heading p, .admin-header p, .admin-editor-head > div > span,
+.admin-editor-foot > span, .admin-empty, .admin-hint,
+.section-heading p, .intro-copy, .service-card p, .principle p,
+.engagement > p, .engagement li, .process-step p, .pillar small,
+.faq-answer p, .contact-copy p, .contact-promise div > span {
+  color: var(--nyx-text-secondary) !important;
+}
+.contact-form-compact input:focus, .contact-form-compact select:focus, .contact-form-compact textarea:focus,
+.contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus,
+.admin-field input:focus, .admin-field select:focus, .admin-field textarea:focus {
+  border-color: #e0b77c !important;
+  outline: 3px solid rgba(224, 183, 124, .22) !important;
+  box-shadow: 0 0 0 1px rgba(224,183,124,.18) !important;
+}
+.admin-list-head span, .admin-editor-head span, .admin-record small, .admin-status,
+.admin-count { color: #beb7aa !important; }
+.admin-record { border-color: rgba(239,224,205,.12) !important; }
+.admin-record:hover, .admin-record[aria-current="true"] { background: #35322c !important; }
+.admin-empty span { color: #c0b9ad !important; }
+.final-cta { background: radial-gradient(ellipse at 50% 100%, rgba(166,110,66,.2), transparent 55%), #1b1916 !important; }
+.footer { background: #1b1a17 !important; border-top-color: rgba(231,216,194,.16) !important; }
