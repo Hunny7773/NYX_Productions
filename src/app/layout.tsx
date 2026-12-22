@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./nyx.css";
 import "./premium.css";
+import "./studio-refresh.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { CinematicBackground } from "@/components/ui/cinematic-background";
@@ -35,7 +36,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" data-scroll-behavior="smooth">
       <body id="top" className={`${dmSans.variable} ${instrumentSerif.variable}`}>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", name: site.name, url: site.url }) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", name: site.name, url: site.url, logo: new URL("/icon.svg", site.url).toString(), ...(Object.values(site.socials).some(Boolean) ? { sameAs: Object.values(site.socials).filter(Boolean) } : {}), ...(site.email ? { email: site.email } : {}) }) }} />
         <NyxLoader />
         <a className="skip-link" href="#main">Skip to content</a>
         <Header />

@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { ArrowDownToLine, ArrowUpFromLine, Copy, LogOut, Plus, Trash2 } from "lucide-react";
-import { useId } from "react";
 
-type ContentType = "service" | "case-study" | "testimonial";
+type ContentType = "service" | "case-study" | "testimonial" | "pricing";
 type Entry = {
   id: string;
   type: ContentType;
@@ -17,6 +16,8 @@ type Entry = {
   role: string;
   quote: string;
   deliverables: string;
+  imageUrl: string;
+  price: string;
   status: "draft" | "ready";
   updatedAt: string;
 };
@@ -26,16 +27,17 @@ const types: { key: ContentType; label: string; singular: string }[] = [
   { key: "service", label: "Services", singular: "service" },
   { key: "case-study", label: "Case studies", singular: "case study" },
   { key: "testimonial", label: "Testimonials", singular: "testimonial" },
+  { key: "pricing", label: "Pricing", singular: "pricing option" },
 ];
 
 const createEntry = (type: ContentType): Entry => ({
-  id: crypto.randomUUID(), type, title: "", slug: "", summary: "", details: "", category: "", client: "", role: "", quote: "", deliverables: "", status: "draft", updatedAt: new Date().toISOString(),
+  id: crypto.randomUUID(), type, title: "", slug: "", summary: "", details: "", category: "", client: "", role: "", quote: "", deliverables: "", imageUrl: "", price: "", status: "draft", updatedAt: new Date().toISOString(),
 });
 
 function isEntry(value: unknown): value is Entry {
   if (!value || typeof value !== "object") return false;
   const record = value as Partial<Entry>;
-  return typeof record.id === "string" && ["service", "case-study", "testimonial"].includes(String(record.type)) && typeof record.title === "string" && typeof record.status === "string";
+  return typeof record.id === "string" && ["service", "case-study", "testimonial", "pricing"].includes(String(record.type)) && typeof record.title === "string" && typeof record.status === "string";
 }
 
 export function AdminStudio() {
@@ -149,7 +151,7 @@ export function AdminStudio() {
   }
 
   return <section className="admin-page"><div className="admin-wrap">
-    <header className="admin-header"><div><span className="eyebrow">NYX / CONTENT STUDIO</span><h1>Make the next<br /><span className="serif">good thing.</span></h1><p>Prepare service pages, case studies and client words in one simple workspace. Your edits save automatically in this browser.</p></div>
+    <header className="admin-header"><div><span className="eyebrow">NYX / CONTENT STUDIO</span><h1>Make the next<br /><span className="serif">good thing.</span></h1><p>Draft services, case studies, testimonials and pricing in one tidy workspace. Changes save in this browser and can be backed up as JSON.</p></div>
       <div className="admin-tools"><button className="admin-button" onClick={() => fileInput.current?.click()}><ArrowUpFromLine size={14} /> Restore backup</button><button className="admin-button" onClick={exportContent}><ArrowDownToLine size={14} /> Download backup</button><button className="admin-button admin-logout" onClick={() => void signOut()} disabled={signingOut}><LogOut size={14} /> {signingOut ? "Signing out…" : "Sign out"}</button><input ref={fileInput} hidden type="file" accept="application/json,.json" onChange={(event) => void importContent(event.target.files?.[0])} /></div>
     </header>
 
@@ -166,17 +168,20 @@ export function AdminStudio() {
         <div className="admin-editor-body">
           <Field label="Title" value={selected.title} onChange={(value) => updateEntry("title", value)} placeholder="A clear, specific title" wide />
           <Field label="URL slug" value={selected.slug} onChange={(value) => updateEntry("slug", value.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, ""))} placeholder="your-project-name" />
+          {(activeType === "service" || activeType === "pricing") && <Field label={activeType === "service" ? "Starting price / range (optional)" : "Price / range"} value={selected.price ?? ""} onChange={(value) => updateEntry("price", value)} placeholder="e.g. Custom quote or from ₹…" />}
+          {(activeType === "service" || activeType === "case-study") && <Field label="Image URL (optional)" value={selected.imageUrl ?? ""} onChange={(value) => updateEntry("imageUrl", value)} placeholder="https://…" />}
+          {selected.imageUrl && (activeType === "service" || activeType === "case-study") && <div className="admin-image-preview admin-field-wide" style={{ backgroundImage: `url(${JSON.stringify(selected.imageUrl)})` }} role="img" aria-label={`Preview image for ${selected.title || "content"}`} />}
           {activeType === "case-study" && <Field label="Client or brand" value={selected.client} onChange={(value) => updateEntry("client", value)} placeholder="Client name" />}
           {activeType === "testimonial" && <Field label="Name" value={selected.client} onChange={(value) => updateEntry("client", value)} placeholder="Client name" />}
           {activeType === "testimonial" && <Field label="Role or company" value={selected.role} onChange={(value) => updateEntry("role", value)} placeholder="Founder, Example Co." />}
-          {activeType !== "testimonial" && <Field label={activeType === "service" ? "Service area" : "Industry"} value={selected.category} onChange={(value) => updateEntry("category", value)} placeholder="Video, web, hospitality…" />}
+          {activeType !== "testimonial" && <Field label={activeType === "service" ? "Service area" : activeType === "case-study" ? "Industry" : "Category"} value={selected.category} onChange={(value) => updateEntry("category", value)} placeholder="Video, web, hospitality…" />}
           {activeType !== "testimonial" && <Field label="Short summary" value={selected.summary} onChange={(value) => updateEntry("summary", value)} placeholder="What should a reader understand first?" wide />}
-          {activeType === "testimonial" ? <Field label="Client quote" value={selected.quote} onChange={(value) => updateEntry("quote", value)} placeholder="Paste the approved testimonial…" multiline wide /> : <Field label={activeType === "service" ? "What’s included" : "Project details"} value={selected.details} onChange={(value) => updateEntry("details", value)} placeholder={activeType === "service" ? "Describe the work and how it helps." : "The brief, approach, process and outcome…"} multiline wide />}
+          {activeType === "testimonial" ? <Field label="Client quote (use approved wording)" value={selected.quote} onChange={(value) => updateEntry("quote", value)} placeholder="Paste an approved testimonial…" multiline wide /> : <Field label={activeType === "service" ? "What’s included" : activeType === "pricing" ? "Scope and inclusions" : "Project details"} value={selected.details} onChange={(value) => updateEntry("details", value)} placeholder={activeType === "pricing" ? "Describe what is included at this price." : activeType === "service" ? "Describe the work and how it helps." : "The brief, approach, process and outcome…"} multiline wide />}
           {activeType === "case-study" && <Field label="Deliverables" value={selected.deliverables} onChange={(value) => updateEntry("deliverables", value)} placeholder="Brand film, landing page, SEO review…" multiline wide />}
           <label className="admin-check admin-field-wide"><input type="checkbox" checked={selected.status === "ready"} onChange={(event) => updateEntry("status", event.target.checked ? "ready" : "draft")} /> Mark this content ready for review</label>
         </div>
         <div className="admin-editor-foot"><span>Last edited {new Date(selected.updatedAt).toLocaleString()}</span><div className="admin-editor-actions"><button className="admin-action" onClick={duplicateEntry}><Copy size={13} /> Duplicate</button><button className="admin-action admin-action-danger" onClick={removeEntry}><Trash2 size={13} /> Remove</button></div></div>
-      </> : <div className="admin-empty">{visibleEntries.length ? "Choose an item to edit, or add something new." : "Create an item to open the editor."}<br /><br /><span>Service pages, case studies and testimonials are organized here.</span></div>}</section>
+      </> : <div className="admin-empty">{visibleEntries.length ? "Choose an item to edit, or add something new." : "Create an item to open the editor."}<br /><br /><span>Services, case studies, testimonials and pricing drafts are organized here.</span></div>}</section>
     </div>
     {message && <div className="admin-toast" role="status">{message}</div>}
   </div></section>;

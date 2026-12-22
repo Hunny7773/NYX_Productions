@@ -36,15 +36,24 @@ const marqueeItems = ["VIDEO EDITING", "WEB DESIGN & DEVELOPMENT", "WEBSITE SEO"
 export default function Home() {
   return <>
     <section className="hero">
-      <div className="hero-content">
-        <div className="hero-kicker">Creative, web & digital growth studio</div>
-        <h1><span className="hero-line-orange">Make your brand</span><span className="hero-line-serif">impossible to ignore.</span></h1>
-        <div className="hero-copy-row">
-          <p className="hero-copy">We edit videos, build thoughtful websites and help people find them. One connected studio for the story, the site and what comes next.</p>
+      <div className="hero-content hero-composition">
+        <div className="hero-message">
+          <div className="hero-kicker">Independent creative & digital studio</div>
+          <h1><span className="hero-line-orange">Ideas with</span><span className="hero-line-serif">a life beyond the scroll.</span></h1>
+          <p className="hero-copy">We edit video, build considered websites and help the right people find them. One connected studio for the story, the site and what comes next.</p>
           <div className="hero-actions">
-            <MagneticLink className="button button-primary" href="/contact/">Let&apos;s talk <ArrowUpRight size={15} /></MagneticLink>
-            <MagneticLink className="button button-outline" href="/services/">Explore services <ArrowDownRight size={15} /></MagneticLink>
+            <MagneticLink className="button button-primary" href="/contact/">Start a conversation <ArrowUpRight size={15} /></MagneticLink>
+            <MagneticLink className="button button-outline" href="/work/">Explore the work <ArrowDownRight size={15} /></MagneticLink>
           </div>
+        </div>
+        <div className="hero-art" aria-hidden="true">
+          <div className="hero-art-grid" />
+          <div className="hero-art-orbit hero-art-orbit-a" /><div className="hero-art-orbit hero-art-orbit-b" />
+          <div className="hero-art-core"><span>NYX</span><i>CREATIVE / DIGITAL</i></div>
+          <div className="hero-art-tag hero-art-tag-top"><span>01</span> STORY / VIDEO</div>
+          <div className="hero-art-tag hero-art-tag-side"><span>02</span> EXPERIENCE / WEB</div>
+          <div className="hero-art-tag hero-art-tag-bottom"><span>03</span> DISCOVERY / SEARCH</div>
+          <div className="hero-art-cross hero-art-cross-one">✳</div><div className="hero-art-cross hero-art-cross-two">✳</div>
         </div>
       </div>
       <div className="hero-bottom"><span>NYX PRODUCTIONS / INDEPENDENT CREATIVE STUDIO</span><span>VIDEO / WEB / SEARCH</span><span className="hero-scroll">SCROLL TO EXPLORE <span /></span></div>

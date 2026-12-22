@@ -54,19 +54,21 @@ export function ContactForm() {
     }
   }
 
-  return <form className="contact-form" onSubmit={submit}>
+  return <form className="contact-form contact-form-compact" onSubmit={submit}>
     <div className="form-grid">
-      <label>Full name <span>*</span><input name="full_name" placeholder="Your name" required autoComplete="name" /></label>
-      <label>Business or brand<input name="business_name" placeholder="Company or brand name" autoComplete="organization" /></label>
-      <label>Email address <span>*</span><input name="email" type="email" placeholder="you@example.com" required autoComplete="email" /></label>
-      <label>Phone or WhatsApp<input name="phone" type="tel" placeholder="Include your country code" autoComplete="tel" /></label>
-      <label>Service you&apos;re interested in <span>*</span><select name="service" required value={serviceChoice} onChange={(event) => setServiceChoice(event.target.value)}><option value="" disabled>Choose a service</option>{serviceOptions.map((service) => <option key={service}>{service}</option>)}</select></label>
-      <label>Current website <span className="optional">(if relevant)</span><input name="website" type="url" placeholder="https://yourwebsite.com" autoComplete="url" /></label>
-      <label>Indicative budget <span className="optional">(optional)</span><select name="budget" defaultValue=""><option value="">Choose a range</option>{["Under ₹10,000", "₹10,000–₹25,000", "₹25,000–₹50,000", "₹50,000–₹1,00,000", "Above ₹1,00,000", "Let’s discuss scope first"].map((budget) => <option key={budget}>{budget}</option>)}</select></label>
-      <label>Ideal start <select name="timeline" defaultValue=""><option value="">Choose a timeframe</option>{["As soon as practical", "Within 2–4 weeks", "Within 1–3 months", "Flexible / exploring"].map((timeline) => <option key={timeline}>{timeline}</option>)}</select></label>
-      <label className="full-field">What would you like the project to do? <span>*</span><textarea name="project_description" placeholder="Tell us about the audience, the goal and what you have in mind. For video, mention the footage and formats. For a website or SEO, share the pages or challenges you want to address." rows={5} required /></label>
+      <label><span className="contact-label-copy">Full name <span aria-hidden="true" className="required-mark">*</span></span><input name="full_name" placeholder="Your name" required autoComplete="name" /></label>
+      <label><span className="contact-label-copy">Email address <span aria-hidden="true" className="required-mark">*</span></span><input name="email" type="email" placeholder="you@example.com" required autoComplete="email" /></label>
+      <label><span className="contact-label-copy">Service <span aria-hidden="true" className="required-mark">*</span></span><select name="service" required value={serviceChoice} onChange={(event) => setServiceChoice(event.target.value)}><option value="" disabled>Choose a service</option>{serviceOptions.map((service) => <option key={service}>{service}</option>)}</select></label>
+      <label><span className="contact-label-copy">Phone <span className="optional">(optional)</span></span><input name="phone" type="tel" placeholder="Include country code" autoComplete="tel" /></label>
+      <label className="full-field"><span className="contact-label-copy">What would you like to make or improve? <span aria-hidden="true" className="required-mark">*</span></span><textarea name="project_description" placeholder="A few lines about your goal and audience is a great start." rows={3} required /></label>
     </div>
-    <div className="form-submit"><p>{site.whatsappNumber ? "WhatsApp will open with your enquiry addressed to NYX. Review it there and tap Send. This form does not store submissions." : site.email ? "Your email app will open with the enquiry for you to review and send. This form does not store submissions." : "This form prepares your enquiry for copying. Add a studio WhatsApp number or email to enable a direct handoff."}</p><button className="button button-primary" type="submit">{site.whatsappNumber ? "Continue in WhatsApp" : site.email ? "Prepare email enquiry" : "Prepare enquiry"} <ArrowUpRight size={16} /></button></div>
+    <details className="contact-extra"><summary>Optional project details <span>Brand, website, budget and timing</span></summary><div className="form-grid contact-extra-grid">
+      <label>Business or brand<input name="business_name" placeholder="Company or brand name" autoComplete="organization" /></label>
+      <label>Current website<input name="website" type="url" placeholder="https://yourwebsite.com" autoComplete="url" /></label>
+      <label>Indicative budget<select name="budget" defaultValue=""><option value="">Choose a range</option>{["Under ₹10,000", "₹10,000–₹25,000", "₹25,000–₹50,000", "₹50,000–₹1,00,000", "Above ₹1,00,000", "Let’s discuss scope first"].map((budget) => <option key={budget}>{budget}</option>)}</select></label>
+      <label>Ideal start<select name="timeline" defaultValue=""><option value="">Choose a timeframe</option>{["As soon as practical", "Within 2–4 weeks", "Within 1–3 months", "Flexible / exploring"].map((timeline) => <option key={timeline}>{timeline}</option>)}</select></label>
+    </div></details>
+    <div className="form-submit"><p>{site.whatsappNumber ? "WhatsApp opens with your enquiry for you to review and send." : site.email ? "Your email app opens with the enquiry for you to review and send." : "Your enquiry stays here. Copy it to send privately using your preferred app."}</p><button className="button button-primary" type="submit">{site.whatsappNumber ? "Continue in WhatsApp" : site.email ? "Prepare email enquiry" : "Prepare enquiry"}<ArrowUpRight size={16} /></button></div>
     {status && <p className="form-status" role="status"><Check size={16} />{status}</p>}
     {preparedMessage && <div className="prepared-message"><label htmlFor="prepared-enquiry">Prepared enquiry</label><textarea id="prepared-enquiry" readOnly value={preparedMessage} rows={8} onFocus={(event) => event.currentTarget.select()} /><button className="copy-enquiry" type="button" onClick={copyPreparedMessage}><Copy size={15} />Copy enquiry</button></div>}
   </form>;
