@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./nyx.css";
+import "./premium.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { CinematicBackground } from "@/components/ui/cinematic-background";
@@ -12,10 +13,22 @@ const instrumentSerif = Instrument_Serif({ subsets: ["latin"], weight: "400", st
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: "NYX Productions — We Create. We Build. We Grow.", template: "%s — NYX Productions" },
-  description: "An independent creative and digital studio bringing video, web and marketing together to help ambitious brands move forward.",
-  openGraph: { type: "website", url: site.url, siteName: site.name, title: "NYX Productions — Creative & Digital Studio", description: "We create. We build. We grow.", images: [{ url: "/images/og-card.svg", width: 1200, height: 630, alt: "NYX Productions — Creative & Digital Studio" }] },
-  twitter: { card: "summary_large_image", title: "NYX Productions", description: "Creative production, web development and digital growth.", images: ["/images/og-card.svg"] },
+  title: { default: "NYX Productions | Video, Web & Digital Growth", template: "%s | NYX Productions" },
+  description: "NYX Productions edits video, builds thoughtful business websites and helps brands improve website SEO and digital marketing.",
+  openGraph: {
+    type: "website",
+    url: site.url,
+    siteName: site.name,
+    title: "NYX Productions | Video, Web & Digital Growth",
+    description: "Video editing, website design and development, and practical website SEO and digital marketing.",
+    images: [{ url: "/images/og-card.svg", width: 1200, height: 630, alt: "NYX Productions | Creative and Digital Studio" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "NYX Productions | Video, Web & Digital Growth",
+    description: "Video editing, website design and development, and practical website SEO and digital marketing.",
+    images: ["/images/og-card.svg"],
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

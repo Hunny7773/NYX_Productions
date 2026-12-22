@@ -1,10 +1,10 @@
 export const faqs = [
-  ["What services does NYX Productions provide?", "We bring video editing and creative production, web development, and digital marketing and SEO together under one studio."],
-  ["Do you offer both short-form and long-form video editing?", "Yes. We support social-first short-form content as well as long-form YouTube, podcast and campaign edits."],
-  ["Can you develop custom business websites?", "Yes. We design and build responsive websites around your brand, audience and project requirements."],
-  ["Do you offer WordPress development?", "Yes. WordPress solutions can be scoped for new websites, redesigns and ongoing maintenance."],
-  ["Do you work with international clients?", "We can collaborate remotely across locations. Share your time zone and preferred communication style in your enquiry."],
-  ["Can I combine multiple services?", "Absolutely. Creative, web and marketing needs can be combined into a connected project scope."],
-  ["How do I request a quotation?", "Use the project enquiry form to share your requirements, timing and budget range. We will follow up using your preferred contact details."],
-  ["What is your project delivery process?", "We discover the goals, agree on creative direction and scope, create the work, then review and deliver the final output."],
+  ["What services does NYX Productions offer?", "We work across video editing and production, website design and development, and website SEO and digital marketing. You can enquire about one service or a project that connects several."],
+  ["What kinds of videos can you edit?", "We can scope short-form social video, YouTube and other long-form edits, podcasts, product and brand films, captions, motion graphics and content cutdowns. The right deliverables depend on your footage and brief."],
+  ["Can you build a website and help with SEO?", "Yes. Website structure, technical foundations and on-page SEO can be considered during a build. Ongoing SEO and content work can be scoped separately around your website and business goals."],
+  ["Do you work with WordPress?", "Yes. We can discuss a new WordPress site, a redesign or practical improvements to an existing site. The scope depends on your content, functionality and team workflow."],
+  ["Can you promise first-page rankings or a set amount of traffic?", "No. Search performance depends on competition, the site, content, audience behavior and other factors outside any one provider's control. We can agree the work, explain the priorities and review available evidence without promising a particular ranking or result."],
+  ["Can video, website and marketing work be combined?", "Yes. For example, a project might connect a campaign video, a landing page and search or measurement foundations. We will clarify the responsibilities and deliverables for each part before work begins."],
+  ["How do I get a project estimate?", "Share the outcome you want, the services you are considering, any existing footage or website, your timing and the key deliverables. We will review the brief and discuss the scope before preparing a quote."],
+  ["How does a project usually run?", "We understand the brief, agree scope and timing, create the work, share it at planned review points, apply agreed feedback and deliver the approved files or pages. The details vary by service."],
 ] as const;

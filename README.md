@@ -1,14 +1,13 @@
 # NYX Productions
 
-A complete, responsive creative and digital studio website for NYX Productions. The site brings video editing and production, web development, and digital marketing / SEO together in one premium editorial experience.
+A responsive creative and digital studio website for video editing, web development, website SEO and digital marketing.
 
 ## Stack
 
 - Next.js App Router, React and TypeScript
-- Tailwind CSS v4 with custom CSS design system
-- Motion for React for interface transitions and reveal effects
-- Lucide React icons
-- Static export for GitHub + Cloudflare Pages
+- Tailwind CSS v4 with a custom CSS design system
+- Motion for React and Lucide icons
+- Static generation for public content pages, with server-rendered admin authentication
 
 ## Run locally
 
@@ -17,49 +16,32 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. Validate with `npm run lint`, `npm run typecheck`, and `npm run build`. The production build exports static files to `out/`.
+Open http://localhost:3000. Run `npm run typecheck` and `npm run build` to check the project.
 
-## Update the site
+## Admin access
 
-- Brand, canonical URL, email, WhatsApp and social links: `src/config/site.ts`.
-- Services and included capabilities: `src/data/services.ts`.
-- Portfolio concepts: `src/data/projects.ts`. Projects are fictional and visibly labeled **Concept / Spec Work**. Replace each placeholder concept with real approved work only when available.
+Open `/admin/` and sign in with `ADMIN_USERNAME` and `ADMIN_PASSWORD`. Use a password with at least 16 characters. For local development, set both values in `.env.local`. `.env.local` is ignored by Git. The committed `.env.example` shows the required settings without containing a secret.
+
+For production, add `ADMIN_USERNAME` and `ADMIN_PASSWORD` as encrypted/sensitive environment variables in the hosting provider, target the production environment, and redeploy. Do not paste the password into public source files or commit it. The session cookie is HTTP-only, same-site, secure in production and expires after six hours. Login checks the request origin, limits attempts in each server process and fails closed when either credential is missing.
+
+The no-cost content editor stores drafts in the current browser and offers JSON backup and restore. It does not publish to the public site or sync between devices. Its login protects the editor route, while the browser-local drafts are not encrypted at rest. A shared live CMS requires a server-side storage service.
+
+## Site content and settings
+
+- Studio URL, email, WhatsApp and social links: `src/config/site.ts`.
+- Service pages: `src/data/services.ts`.
+- Portfolio concepts: `src/data/projects.ts`. Existing examples are fictional and marked as concept work.
 - FAQ copy: `src/data/faq.ts`.
-- Header and non-blocking route transition: `src/components/layout/header.tsx` and `src/components/ui/nyx-loader.tsx`.
-- Server-rendered footer: `src/components/layout/footer.tsx`.
-- Portfolio, FAQ, reveal, and contact interactions are isolated in `src/components/portfolio/`, `src/components/ui/`, and `src/components/forms/` to keep client code route-scoped.
-- Global design tokens, responsive layout and reduced-motion behavior: `src/app/nyx.css`.
-- Images are locally bundled original SVG concept artwork under `public/images/`. Replace with properly licensed, optimized WebP/AVIF photographs when launch assets are ready; update the `image` field for each project in the central data file.
+- Shared navigation and progress indicator: `src/components/layout/header.tsx` and `src/components/ui/nyx-loader.tsx`.
+- Pointer-responsive background: `src/components/ui/cinematic-background.tsx`.
+- Admin editor: `src/components/admin/admin-studio.tsx`.
 
-### Contact configuration
+## Deployment
 
-Add a working email address in `src/config/site.ts`, or set `whatsappNumber` to the international dialing digits (no `+` or spaces), before launch. The client-side form validates required fields and prepares a prefilled `mailto:` or WhatsApp message when a destination is configured. It does **not** save to a database or send submissions automatically. Do not put secrets in this public client configuration.
+This project needs a Next.js server runtime for secure admin sessions. Deploy it to the existing Vercel project or another Node.js host. Static-only hosting cannot enforce the admin login. The local content editor remains device-only unless a shared backend is added.
 
-Social profile URLs are blank until official NYX profiles are available. The project budget ranges are illustrative enquiry form choices, not advertised prices.
+## Contact form
 
-## Static export and Cloudflare Pages
+The form prepares a prefilled email or WhatsApp message when a destination is configured. It does not store or send enquiries on its own. Set a real business email or WhatsApp number in `src/config/site.ts` before launch. Keep credentials and other secrets out of that public client configuration.
 
-`next.config.ts` uses `output: "export"`, trailing slashes and unoptimized images. Dynamic portfolio and service pages have static params generated from central data. The build output is `out/`.
-
-1. Push this repository to GitHub (production branch `main`).
-2. In Cloudflare Pages, connect the GitHub repository.
-3. Choose **Next.js (Static HTML Export)**.
-4. Build command: `npm run build`.
-5. Build output directory: `out`.
-6. Deploy; Cloudflare Pages provides a free `pages.dev` address. Set `site.url` to the actual assigned address and rebuild.
-
-Cloudflare Pages will deploy new commits automatically. A custom domain is optional. This site requires no server runtime, paid API, database or paid hosting.
-
-## GitHub setup
-
-Create a repository, then add the project files and push to the `main` branch. `.gitignore` excludes dependencies, Next build output, static output and local environment files. No credentials or private keys belong in this repository.
-
-## SEO and accessibility
-
-Page titles and descriptions are configured per route, with Open Graph defaults, canonical metadata base, sitemap, robots, semantic landmarks, focusable controls, skip link and reduced-motion accommodations. Update `site.url` before deployment. Organization structured data only uses the configured studio name and URL; no contact details or claims are invented.
-
-Page navigation uses a thin, non-blocking progress line. Portfolio cards use local image assets with native lazy loading. Interactive features are split by route/use, and server-rendered page content remains available when JavaScript is unavailable.
-
-## Static hosting limits and future work
-
-The contact form hands off to the visitor’s configured email client or WhatsApp; no server stores the enquiry. User accounts, admin/dashboard functions, file uploads, CMS, enquiry storage, invoices, payments and analytics dashboards require backend infrastructure (for example Supabase and/or Cloudflare Workers) and are intentionally not simulated here.
+Page metadata, sitemap, robots, semantic landmarks, skip links, focus styles and reduced-motion support are included.

@@ -4,5 +4,22 @@ import { ArrowUpRight, Mail } from "lucide-react";
 import { ContactForm } from "@/components/forms/contact-form";
 import { site } from "@/config/site";
 
-export const metadata: Metadata = { title: "Start a Project", description: "Tell NYX Productions about your next creative, website or digital growth project.", alternates: { canonical: "/contact/" } };
-export default function ContactPage() { return <><section className="page-hero"><div className="section-inner"><div className="breadcrumb"><Link href="/">Home</Link><span>/</span><span>Start a project</span></div><span className="eyebrow" style={{ display: "block", marginTop: 38 }}>TELL US WHAT YOU’RE THINKING</span><h1>Every good thing<br />starts <em>somewhere.</em></h1><p>Give us the rough idea, the detailed brief or just the challenge. We’ll take it from there.</p></div></section><section className="section"><div className="section-inner contact-layout"><div className="contact-copy"><span className="eyebrow">A NOTE TO THE STUDIO</span><h2>Let&apos;s talk about<br /><em style={{ fontFamily: "var(--serif)", fontWeight: 400 }}>what&apos;s next.</em></h2><p>Tell us a little about the project, what you’re aiming for and when you’d like to move. The more context you can share, the more useful our first reply can be.</p><p>Contact details are being configured. This form prepares a message but does not store or send submissions until an email or WhatsApp destination is added.</p>{site.email ? <a className="contact-email" href={`mailto:${site.email}`}><Mail size={14} style={{ verticalAlign: "middle", marginRight: 9 }} />{site.email}</a> : <p className="contact-email"><Mail size={14} style={{ verticalAlign: "middle", marginRight: 9 }} />Email destination pending setup</p>}<div style={{ marginTop: 42 }}><span className="eyebrow">WHAT HAPPENS NEXT</span><p style={{ marginTop: 12 }}>We review your note, follow up to understand the fit and scope, and outline a practical next step. No automated promises or fixed pricing.</p><Link className="text-link" href="/services/">Explore services <ArrowUpRight size={14} /></Link></div></div><ContactForm /></div></section></>; }
+export const metadata: Metadata = {
+  title: "Start a Video, Website or SEO Project",
+  description: "Tell NYX Productions about the video edit, website, website SEO or digital marketing work you are planning. Share your brief to discuss scope and next steps.",
+  alternates: { canonical: "/contact/" },
+};
+
+export default function ContactPage() {
+  return <>
+    <section className="page-hero"><div className="section-inner"><div className="breadcrumb"><Link href="/">Home</Link><span>/</span><span>Contact</span></div><span className="eyebrow" style={{ display: "block", marginTop: 38 }}>LET&apos;S TALK ABOUT THE WORK</span><h1>Start with the idea.<br /><em>We&apos;ll shape the next step.</em></h1><p>Tell us what you want to make or improve. A rough outline is welcome. Useful details about your audience, website, footage and timing help us understand the brief.</p></div></section>
+
+    <section className="section"><div className="section-inner contact-layout">
+      <div className="contact-copy"><span className="eyebrow">A GOOD FIRST NOTE</span><h2>What are you<br /><em style={{ fontFamily: "var(--serif)", fontWeight: 400 }}>working towards?</em></h2><p>Share the goal, what you already have and where you would like help. We can discuss video editing, a new or improved website, website SEO and digital marketing.</p>
+        {site.email ? <a className="contact-email" href={`mailto:${site.email}`}><Mail size={14} style={{ verticalAlign: "middle", marginRight: 9 }} />{site.email}</a> : <div className="contact-email-note"><Mail size={15} /><span>Prefer email? The contact address is being configured.</span></div>}
+        <div className="contact-next"><span className="eyebrow">WHAT HAPPENS NEXT</span><p>We review the information, follow up to clarify the fit and scope, then outline deliverables and timing before work begins.</p><Link className="text-link" href="/services/">Review the services <ArrowUpRight size={14} /></Link></div>
+      </div>
+      <div className="contact-form-wrap"><div className="contact-form-heading"><span className="eyebrow">PROJECT ENQUIRY</span><h2>Tell us a little more.</h2><p>There&apos;s no need to have every detail figured out.</p></div><ContactForm /></div>
+    </div></section>
+  </>;
+}
